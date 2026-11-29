@@ -1,53 +1,54 @@
 ### Sandesh de Silva
 
-**AI product · platform · agentic systems** — scope, evaluation, rollout, and the cross-team contracts that keep production boring (in a good way).
+AI product leader. I build B2B products and the reliability layer that makes AI agents safe to ship: evaluation, guardrails, staged rollout, and the decision to go or not go.
+
+[sandeshdesilva.com](https://sandeshdesilva.com) · [LinkedIn](https://www.linkedin.com/in/sandeshdesilva) · Oxford Executive MBA '27
 
 ---
 
-### Start here (~60 seconds)
+### Building now: [celesta](https://github.com/svdesilva/celesta)
 
-| | |
-|--:|--|
-| **Shipped surface** | [**miro-clone**](https://github.com/svdesilva/miro-clone) — realtime collaborative canvas (Next.js · Clerk · Liveblocks · Fabric). README, tradeoffs, ops notes. ![CI](https://github.com/svdesilva/miro-clone/actions/workflows/ci.yml/badge.svg?branch=main) |
-| **Decision quality** | [**decisions**](https://github.com/svdesilva/decisions) — public ADRs + templates (managed realtime, AI ship gates, API deprecation comms). |
-| **Launch & incident craft** | [**launch-coordination**](https://github.com/svdesilva/launch-coordination) — experiment briefs, customer impact one-pagers, postmortems, RACI, exec comms. ![verify](https://github.com/svdesilva/launch-coordination/actions/workflows/verify.yml/badge.svg?branch=main) |
+[![CI](https://github.com/svdesilva/celesta/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/svdesilva/celesta/actions/workflows/ci.yml)
 
-**Suggested pins (six):**  
-`miro-clone` · `decisions` · `launch-coordination` · `eval-rubric` · `agent-trace-review` · `model-promotion-gate`
+A Python library that turns agent traces and LLM-judge scores into a **calibrated, statistically defensible ship decision**: SHIP, HOLD or ROLLBACK, written up as a decision memo.
 
-If the **Overview** tab looks sparse, open [**Repositories**](https://github.com/svdesilva?tab=repositories) and use **Customize your pins** on the profile.
+- **Traces**: critical-path latency, retry and ping-pong loop detection, cost attribution
+- **Rubrics**: weighted criteria with hard vetoes, deterministic and LLM-judge scorers
+- **Policies**: tool allow / deny / approval rules, secret-leak scanning, cost and token budgets
+- **Calibration**: does the LLM judge agree with humans? Cohen's κ, Spearman ρ, expected calibration error
+- **Gates**: bootstrap comparison, sequential testing (SPRT) for canaries, Pareto frontier, decision memo
+
+Roadmap: a GitHub Action that posts the ship memo on every PR (v0.3), then a small web app for reviewing traces and calibrating judges (v0.4).
 
 ---
 
-### AI reliability & evaluation
+### Product craft, in the open
+
+| Repository | What it shows |
+|------------|---------------|
+| [**decisions**](https://github.com/svdesilva/decisions) | Architecture decision records and templates: managed realtime, AI ship gates, API deprecation comms |
+| [**launch-coordination**](https://github.com/svdesilva/launch-coordination) | Experiment briefs, customer-impact one-pagers, postmortems, RACI, exec comms |
+
+<details>
+<summary>Earlier prototypes, now consolidated into celesta</summary>
+
+| Repository | Became |
+|------------|--------|
+| [eval-rubric](https://github.com/svdesilva/eval-rubric) | `celesta.rubrics` |
+| [agent-trace-review](https://github.com/svdesilva/agent-trace-review) | `celesta.traces` |
+| [agent-tool-policy](https://github.com/svdesilva/agent-tool-policy) | `celesta.policies` |
+| [model-promotion-gate](https://github.com/svdesilva/model-promotion-gate) | `celesta.gates` |
+
+</details>
+
+---
+
+### Music × math
+
+Classically trained pianist; I also play guitar and bass and produce in Ableton Live ([Bandcamp](https://sdesilva.bandcamp.com)).
 
 | Repository | What it is |
 |------------|------------|
-| [**eval-rubric**](https://github.com/svdesilva/eval-rubric) | **Versioned YAML rubrics** for offline LLM/agent eval — dimensions, weights (sum to 1), aggregation. ![CI](https://github.com/svdesilva/eval-rubric/actions/workflows/ci.yml/badge.svg?branch=main) |
-| [**agent-trace-review**](https://github.com/svdesilva/agent-trace-review) | JSON Schema + CLI for **agent run traces** (tooling, latency, handoffs). ![CI](https://github.com/svdesilva/agent-trace-review/actions/workflows/ci.yml/badge.svg?branch=main) |
-| [**agent-tool-policy**](https://github.com/svdesilva/agent-tool-policy) | **Declarative tool governance** (YAML) + validation. ![CI](https://github.com/svdesilva/agent-tool-policy/actions/workflows/ci.yml/badge.svg?branch=main) |
-| [**model-promotion-gate**](https://github.com/svdesilva/model-promotion-gate) | **Machine-readable promotion checklists** for staged model rollouts. ![CI](https://github.com/svdesilva/model-promotion-gate/actions/workflows/ci.yml/badge.svg?branch=main) |
-
----
-
-### Engineering collaboration
-
-- Decisions in writing: **context → options → tradeoffs → consequences**.
-- Releases favor **staged truth** over hero demos: checklists, rollback posture, explicit non-goals.
-- **Narrow slices** with measurable outcomes over big-bang demos.
-
----
-
-### Music × math (side quests)
-
-| Repository | What it is |
-|------------|------------|
-| [**tuning-math**](https://github.com/svdesilva/tuning-math) | **Cents and ratios** — ET vs just vs a Pythagorean-ish fifth column. ![CI](https://github.com/svdesilva/tuning-math/actions/workflows/ci.yml/badge.svg?branch=main) |
-| [**polyrhythm-lcm**](https://github.com/svdesilva/polyrhythm-lcm) | ASCII **polyrhythm grids** from **lcm** pulse math. ![CI](https://github.com/svdesilva/polyrhythm-lcm/actions/workflows/ci.yml/badge.svg?branch=main) |
-| [**mod12-melody**](https://github.com/svdesilva/mod12-melody) | **Pitch-class sets** — interval vectors + mod‑12 inversion samples. ![CI](https://github.com/svdesilva/mod12-melody/actions/workflows/ci.yml/badge.svg?branch=main) |
-
----
-
-### Contact
-
-Public links live on the GitHub profile fields (site / LinkedIn). For recruiting: lead with the team and the **hardest product tradeoff** on the mandate — that context gets prioritized.
+| [**tuning-math**](https://github.com/svdesilva/tuning-math) | Cents and ratios: equal temperament vs just intonation vs Pythagorean fifths |
+| [**polyrhythm-lcm**](https://github.com/svdesilva/polyrhythm-lcm) | ASCII polyrhythm grids from least-common-multiple pulse math |
+| [**mod12-melody**](https://github.com/svdesilva/mod12-melody) | Pitch-class sets: interval vectors and mod-12 inversions |
