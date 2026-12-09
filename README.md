@@ -6,12 +6,13 @@ AI product leader. I build B2B products and the tooling that makes AI agents saf
 
 ---
 
-### Open-source tools for shipping AI agents
+### Open-source tools for shipping AI products
 
 | | Project | The question it answers |
 |---|---|---|
 | **Before it acts** | [**agent-tool-policy**](https://github.com/svdesilva/agent-tool-policy) | Which tools may this agent call, with which arguments, how often, and when must a human approve? Policies as YAML, enforced at runtime, unit-tested and diffed in code review. |
 | **Before it ships** | [**celesta**](https://github.com/svdesilva/celesta) | Is this change good enough to release? Turns agent traces and calibrated LLM-judge scores into a SHIP, HOLD or ROLLBACK decision with the statistics behind it. |
+| **After it launches** | [**lapse**](https://github.com/svdesilva/lapse) | Are people still coming back? Watches stickiness and sends a Slack, email or text message when regular users go quiet, an account pulls back or new signups stop returning. |
 
 #### [celesta](https://github.com/svdesilva/celesta) · Python
 
@@ -29,6 +30,14 @@ AI product leader. I build B2B products and the tooling that makes AI agents saf
 - First-match `allow` / `deny` / `approve` rules with conditions on arguments and caller context
 - Rate limits, session budgets, human approval hooks and redacted audit logs around any tool function
 - `tool-policy test` and `tool-policy diff`: reviewers see which decisions a policy change flips, not just which YAML lines moved
+
+#### [lapse](https://github.com/svdesilva/lapse) · TypeScript
+
+[![CI](https://github.com/svdesilva/lapse/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/svdesilva/lapse/actions/workflows/ci.yml)
+
+- Stickiness (DAU/MAU), cohort retention, regular users who went quiet, and accounts that pulled back, from one row per user per day
+- Alerts only when a change is both large and unusual for the product, with the false-alarm rate measured on synthetic products
+- Self-hosted, zero runtime dependencies (Node's built-in SQLite and HTTP), one-line browser snippet
 
 ---
 
